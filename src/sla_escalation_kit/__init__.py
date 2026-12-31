@@ -1,5 +1,6 @@
 """sla-escalation-kit: deterministic SLA timers and human-approval escalation state machines."""
 
+from sla_escalation_kit.engine import InvalidTransitionError, SLAEscalationEngine
 from sla_escalation_kit.schemas import (
     DEFAULT_TIER_TARGETS,
     ApprovalAction,
@@ -19,7 +20,9 @@ __all__ = [
     "DEFAULT_TIER_TARGETS",
     "EscalationDecision",
     "EscalationState",
+    "InvalidTransitionError",
     "PriorityTier",
+    "SLAEscalationEngine",
     "SLAPolicy",
     "TicketSnapshot",
     "TierTarget",
