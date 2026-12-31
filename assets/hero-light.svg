@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="sla-escalation-kit">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7EF"/>
+      <stop offset="100%" stop-color="#F6F0E4"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#92400E">
+        <animate attributeName="stop-color" values="#92400E;#B45309;#A16207;#92400E" dur="9s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="55%" stop-color="#B45309">
+        <animate attributeName="stop-color" values="#B45309;#A16207;#92400E;#B45309" dur="9s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#A16207">
+        <animate attributeName="stop-color" values="#A16207;#92400E;#B45309;#A16207" dur="9s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0; 1 0" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+    <clipPath id="card"><rect x="1" y="1" width="998" height="238" rx="28"/></clipPath>
+    <clipPath id="titleReveal">
+      <rect x="70" y="78" width="0" height="62">
+        <animate attributeName="width" values="0;860;860" keyTimes="0;0.42;1" dur="2.4s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1000" height="240" rx="28" fill="url(#bg)"/>
+    <rect width="1000" height="240" fill="url(#sheen)" opacity="0.35"/>
+    <circle cx="860" cy="58" r="46" fill="#FDE68A" opacity="0.7">
+      <animate attributeName="cy" values="58;50;58" dur="6s" repeatCount="indefinite"/>
+    </circle><circle cx="930" cy="150" r="28" fill="#FED7AA" opacity="0.7">
+      <animate attributeName="cy" values="150;142;150" dur="7s" repeatCount="indefinite"/>
+    </circle><circle cx="800" cy="176" r="18" fill="#FEF3C7" opacity="0.7">
+      <animate attributeName="cy" values="176;168;176" dur="8s" repeatCount="indefinite"/>
+    </circle><circle cx="948" cy="78" r="12" fill="#FFEDD5" opacity="0.7">
+      <animate attributeName="cy" values="78;70;78" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="1" y="1" width="998" height="238" rx="28" fill="none" stroke="rgba(120,53,15,0.12)" stroke-width="1.5"/>
+    <g transform="translate(36,36)">
+      <rect width="40" height="40" rx="12" fill="rgba(180,83,9,0.08)" stroke="rgba(120,53,15,0.12)"/>
+      <g transform="translate(2,2)" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="11"/><path d="M20 15v6l4 3M16 6h8"/></g>
+    </g>
+    <text x="88" y="62" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.4">SLA-ESCALATION-KIT  ·  TIMERS &amp; APPROVALS</text>
+    <text x="76" y="124" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="720" letter-spacing="-0.6" clip-path="url(#titleReveal)">sla-escalation-kit</text>
+    <rect x="76" y="142" width="168" height="2" rx="1" fill="#D97706" opacity="0.85"/>
+    <text x="78" y="168" fill="#5C4318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="560" opacity="1">Priority Tiers P1–P4<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.180;0.230;0.985;1" dur="12.80s" repeatCount="indefinite"/></text><text x="78" y="168" fill="#5C4318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="560" opacity="0">Deterministic SLA Countdown<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.250;0.270;0.430;0.480;1" dur="12.80s" repeatCount="indefinite"/></text><text x="78" y="168" fill="#5C4318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="560" opacity="0">Breach Prediction Before Deadline<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.500;0.520;0.680;0.730;1" dur="12.80s" repeatCount="indefinite"/></text><text x="78" y="168" fill="#5C4318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="560" opacity="0">Human Approval Before Escalation<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.750;0.770;0.930;0.980;1" dur="12.80s" repeatCount="indefinite"/></text>
+
+  </g>
+</svg>

@@ -1,12 +1,27 @@
-# sla-escalation-kit
+<div align="center">
 
-> **Lightweight, zero-dependency Python package for deterministic Service Level Agreement (SLA) countdown timers, priority-tier routing (P1–P4), breach prediction, and human-approval escalation state machines.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img src="assets/hero-light.svg" alt="sla-escalation-kit — SLA timers and human-approval routing" width="1000">
+</picture>
 
-[![CI](https://github.com/lois4801/sla-escalation-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/lois4801/sla-escalation-kit/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+<br/>
 
----
+[![CI](https://github.com/lois4801/sla-escalation-kit/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/lois4801/sla-escalation-kit/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-B45309?style=flat-square)
+![Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-A16207?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-334155?style=flat-square)
+[![Live App](https://img.shields.io/badge/Live%20App-SLAGuard-B45309?style=flat-square)](https://jay-lois-slaguard-production.up.railway.app/overview)
+
+<p>Lightweight, zero-dependency Python package for <strong>deterministic Service Level Agreement (SLA) countdown timers, priority-tier routing, breach prediction, and human-approval escalation</strong>.</p>
+
+</div>
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+> [!TIP]
+> **Recruiter quick check:** review the merged [Pull Requests](https://github.com/lois4801/sla-escalation-kit/pulls?q=is%3Apr+is%3Amerged), confirm Continuous Integration (CI) is green, then open [SLAGuard](https://jay-lois-slaguard-production.up.railway.app/overview) to see timers and approvals in the live app.
 
 ## What Is This Repository For? (Plain-English Overview)
 
@@ -21,6 +36,10 @@ In high-stakes customer operations—such as dealership showrooms, urgent servic
 ---
 
 ## Where Is This Applied in the Live Lodeeka Suite?
+
+> [!IMPORTANT]
+> This public package mirrors the generic timer and escalation engine used with **SLAGuard** and **DealerOS**. Private Lodeeka application source code is not included here.
+
 
 While the commercial **Lodeeka** enterprise Artificial Intelligence (AI) applications remain private software, **`sla-escalation-kit`** is the extracted, zero-proprietary-IP open-source utility mirroring the generic timer and escalation engine used across our live deployed suite:
 
@@ -124,6 +143,30 @@ python -m sla_escalation_kit --ticket-id TKT-99 --priority P1 --elapsed-minutes 
 python -m sla_escalation_kit --queue-file queue.jsonl --source-app slaguard --json
 ```
 
+
+<details>
+<summary><strong>Sample JSON decision for a P1 ticket</strong></summary>
+
+Produced by `python -m sla_escalation_kit --ticket-id TKT-99 --priority P1 --elapsed-minutes 50 --json`. The command exits with code `1` because the ticket is `at_risk`.
+
+```json
+{
+  "ticket_id": "TKT-99",
+  "priority": "P1",
+  "previous_state": "open",
+  "next_state": "at_risk",
+  "remaining_seconds": 600,
+  "elapsed_ratio": 0.8333,
+  "breach_risk": 0.8333,
+  "requires_human_approval": false,
+  "target_role": "On-Call Director",
+  "reason": "Breach risk (83%) crossed warning threshold (75%); alerting On-Call Director.",
+  "policy_version": "1.0.0"
+}
+```
+
+</details>
+
 ---
 
 ## Logical Pull Request (PR) Breakdown & Quality Gate
@@ -136,6 +179,17 @@ This repository was intentionally built and shipped through **4 small, independe
 | **[PR #2](https://github.com/lois4801/sla-escalation-kit/pull/2)** | `feat/core-engine` | Deterministic SLA countdown math, congestion breach prediction, and state machine | 11/11 unit tests passing |
 | **[PR #3](https://github.com/lois4801/sla-escalation-kit/pull/3)** | `feat/cli-and-audit` | Immutable NDJSON audit trail, batch queue-health triage, and CLI | 14/14 unit & integration tests passing |
 | **[PR #4](https://github.com/lois4801/sla-escalation-kit/pull/4)** | `docs/animated-readme-and-architecture` | Studio-grade animated GIFs (workflow, decision tree, architecture) & executive README | Full CI green on Python 3.10 / 3.11 / 3.12 |
+| **[PR #5](https://github.com/lois4801/sla-escalation-kit/pull/5)** | `docs/animated-hero-and-visual-polish` | Self-hosted animated hero banners, Dark/Light switching, GitHub alerts, collapsible sample output, and design tradeoffs | Documentation polish with CI still green |
+
+---
+
+## Design Decisions, Tradeoffs & Known Limitations
+
+- **Deterministic clock math.** Remaining time and elapsed ratio are computed from timestamps and an injectable clock, so tests do not depend on wall-clock timing. The tradeoff is that callers must supply consistent timestamps.
+- **Early warning before breach.** Queue congestion raises breach risk before the deadline is missed, which gives a manager time to act. A poorly chosen `queue_load_factor` can warn too early or too late.
+- **Human approval for high-impact escalation.** The state machine pauses in `PENDING_APPROVAL` and rejects illegal jumps with `InvalidTransitionError`. That adds an operator step on purpose.
+- **Immutable audit trail.** Newline-Delimited JSON (NDJSON) records make later review possible without rewriting history. This package writes the records; it is not itself a dashboard.
+- **Known limitation.** This is an in-process state machine, not a distributed scheduler, and it does not connect to a live ticket system by itself.
 
 ---
 
