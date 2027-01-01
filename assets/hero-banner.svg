@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="SLA Escalation &amp; Approval State Kit">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#180F11"/><stop offset="100%" stop-color="#2E1A1E"/></linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#EAB308"/><stop offset="100%" stop-color="#FB7185"/></linearGradient>
+    <radialGradient id="orbGlow" cx="78%" cy="42%" r="48%"><stop offset="0%" stop-color="#EAB308" stop-opacity="0.22"/><stop offset="60%" stop-color="#FB7185" stop-opacity="0.06"/><stop offset="100%" stop-color="#180F11" stop-opacity="0"/></radialGradient>
+    <pattern id="microGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="360" rx="22" fill="url(#bgGrad)"/>
+  <rect width="1200" height="360" rx="22" fill="url(#microGrid)"/>
+  <rect width="1200" height="360" rx="22" fill="url(#orbGlow)"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#accentBar)"/>
+  <rect x="56" y="48" width="332" height="28" rx="14" fill="#EAB308" fill-opacity="0.16" stroke="#EAB308" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="72" cy="62" r="4" fill="#EAB308"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/></circle>
+  <text x="84" y="66" fill="#EAB308" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">OPERATIONS AI · SLA ESCALATION ENGINE</text>
+  <text x="56" y="132" fill="#FFF5F5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="35" font-weight="800" letter-spacing="-0.6">SLA Escalation &amp; Approval State Kit</text>
+  <text x="56" y="162" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">sla-escalation-kit  ·  Crimson Obsidian &amp; Signal Gold</text>
+  <text x="56" y="206" fill="#C9A5AC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5">Deterministic P1–P4 SLA state machine with dynamic queue-load risk</text>
+  <text x="56" y="232" fill="#C9A5AC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5">scoring, human-approval gating, invalid-transition guards, and NDJSON queue audits.</text>
+  <rect x="56" y="274" width="166" height="32" rx="8" fill="#221417" stroke="#EAB308" stroke-opacity="0.42" stroke-width="1.1"/><text x="139.0" y="295" text-anchor="middle" fill="#FFF5F5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">P1–P4 SLA Targets</text>
+  <rect x="234" y="274" width="150" height="32" rx="8" fill="#221417" stroke="#EAB308" stroke-opacity="0.42" stroke-width="1.1"/><text x="309.0" y="295" text-anchor="middle" fill="#FFF5F5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Queue-Load Risk</text>
+  <rect x="396" y="274" width="206" height="32" rx="8" fill="#221417" stroke="#EAB308" stroke-opacity="0.42" stroke-width="1.1"/><text x="499.0" y="295" text-anchor="middle" fill="#FFF5F5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Approval State Machine</text>
+  <g transform="translate(815, 55)">
+    <rect x="0" y="0" width="330" height="245" rx="18" fill="#221417" fill-opacity="0.9" stroke="#EAB308" stroke-opacity="0.38" stroke-width="1.2"/>
+    <text x="24" y="34" fill="#C9A5AC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">TELEMETRY &amp; SLO GATE</text>
+    <rect x="34" y="150" width="28" height="58" rx="6" fill="#FB7185" opacity="0.8"><animate attributeName="height" values="46;64;46" dur="2.8s" repeatCount="indefinite"/><animate attributeName="y" values="162;144;162" dur="2.8s" repeatCount="indefinite"/></rect>
+    <rect x="78" y="118" width="28" height="90" rx="6" fill="#FB7185" opacity="0.9"><animate attributeName="height" values="82;98;82" dur="3.1s" repeatCount="indefinite"/><animate attributeName="y" values="126;110;126" dur="3.1s" repeatCount="indefinite"/></rect>
+    <rect x="122" y="88" width="28" height="120" rx="6" fill="#EAB308"><animate attributeName="height" values="110;128;110" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y" values="98;80;98" dur="2.6s" repeatCount="indefinite"/></rect>
+    <rect x="166" y="106" width="28" height="102" rx="6" fill="#EAB308" opacity="0.85"><animate attributeName="height" values="94;110;94" dur="2.9s" repeatCount="indefinite"/><animate attributeName="y" values="114;98;114" dur="2.9s" repeatCount="indefinite"/></rect>
+    <rect x="210" y="138" width="28" height="70" rx="6" fill="#FB7185" opacity="0.75"/>
+    <rect x="254" y="164" width="28" height="44" rx="6" fill="#FB7185" opacity="0.55"/>
+    <line x1="24" y1="74" x2="306" y2="74" stroke="#EAB308" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+    <text x="304" y="67" text-anchor="end" fill="#EAB308" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">SLO THRESHOLD</text>
+  </g>
+</svg>

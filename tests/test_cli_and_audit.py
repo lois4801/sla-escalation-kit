@@ -18,7 +18,7 @@ def test_batch_queue_triage_and_ndjson_audit() -> None:
         TicketSnapshot("T-3", PriorityTier.P3_STANDARD, created_at=NOW - timedelta(minutes=10), requires_human_approval=True),
         TicketSnapshot("T-4", PriorityTier.P4_LOW, created_at=NOW - timedelta(minutes=30)),
     ]
-    records, summary = evaluate_queue(tickets, now=NOW, source_app="slaguard")
+    records, summary = evaluate_queue(tickets, now=NOW, source_app="slamonitor")
     assert summary.total == 4
     assert summary.breached_count == 1
     assert summary.high_priority_breaches == 1
@@ -29,7 +29,7 @@ def test_batch_queue_triage_and_ndjson_audit() -> None:
     ndjson = serialize_ndjson(records)
     rows = [json.loads(line) for line in ndjson.splitlines()]
     assert len(rows) == 4
-    assert rows[0]["source_app"] == "slaguard"
+    assert rows[0]["source_app"] == "slamonitor"
     assert rows[0]["next_state"] == "breached"
 
 
@@ -52,7 +52,7 @@ def test_cli_batch_queue_file(tmp_path: Path, capsys) -> None:
         json.dumps({"ticket_id": "D-2", "priority": "P1", "elapsed_minutes": 50}) + "\n",
         encoding="utf-8",
     )
-    code = main(["--queue-file", str(qfile), "--source-app", "dealeros", "--json"])
+    code = main(["--queue-file", str(qfile), "--source-app", "servicedesk", "--json"])
     payload = json.loads(capsys.readouterr().out)
     assert code == 1
     assert payload["summary"]["total"] == 2
